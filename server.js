@@ -1,13 +1,14 @@
 const express = require("express"); 
 
 const app = express();
+app.use(express.json());
 
 const port = 3000;
 
 const tasksList = [
-    {"id":"001","title":"title_001","done":true},
-    {"id":"002","title":"title_002","done":false},
-    {"id":"003","title":"title_003","done":true}
+    {"id":"001","title":"task_001","done":true},
+    {"id":"002","title":"task_002","done":false},
+    {"id":"003","title":"task_003","done":true}
 ]
 
 function findTaskById(list,id){
@@ -59,6 +60,27 @@ app.get('/tasks/:id',(req,res)=> {
     res.json(result);
 })
    
+//STAGE 3 : create with validation
+app.post('/addNewTask',(req,res)=>{
+
+    const {title} = req.body;
+
+    if(!title){
+        return res.status(400).json({
+            error : "Task title must be filled !"
+        })
+    }
+
+    const newTask = {
+        id : "00" + (tasksList.length+1),
+        title : title,
+        done : false
+    }
+
+    tasksList.push(newTask);
+    res.status(201).json(newTask);
+})
+
 
 app.listen(port, () => {
 
