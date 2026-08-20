@@ -15,6 +15,19 @@ function findTaskById(list,id){
     return list.find(task=> task.id === id) || null;
 }
 
+function deleteTaskById(list,id){
+
+   const index = list.findIndex(task=>task.id === id);
+
+   if(index!=-1){
+    list.splice(index,1);
+    console.log("Task deleted!");
+   }else{
+    console.log("Task not found!");
+    return null;
+   }
+
+}
 // STAGE 0 : HELLO SERVER
 // app.get('/',(req, res) =>{
 //     res.send("Hello ahh world");
@@ -40,7 +53,6 @@ app.get('/health',(req,res)=>{
 
     res.json(responseData);
 })
-
 
 // STAGE 2 : READ ENDPOINTS WITH 404
 app.get('/tasks',(req,res) => {
@@ -81,6 +93,44 @@ app.post('/addNewTask',(req,res)=>{
     res.status(201).json(newTask);
 })
 
+// STAGE 4 : full CRUD 
+app.put('/updateTask/:id', (req,res)=>{
+
+    const id = req.params.id;
+    const {title} = req.body;
+    const {done} = req.body;
+
+    if(!id){
+        res.status(400).json("Invalid body!");
+    }
+
+    const task = findTaskById(tasksList,id);
+
+    if(!task){
+        res.status(404).json("Unknown id!");
+    }else{
+        task.title = title;
+        task.done = done;
+    }
+    
+    res.status(200).json(task);
+})
+
+// TINGGAL DELETION KYAA 
+
+app.delete('/deleteTask/:id',(req,res)=>{
+
+    const id = req.params.id;
+
+    if(!id){
+        res.status(404).json("Unknown id")
+    }
+
+    if(!deleteTaskById(tasksList,id)){
+        res.status(204).json("No content")
+    }
+
+})
 
 app.listen(port, () => {
 
