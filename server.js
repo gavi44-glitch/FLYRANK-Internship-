@@ -1,4 +1,5 @@
 const express = require("express"); 
+const setupSwagger = require('/swagger.js');
 
 const app = express();
 app.use(express.json());
@@ -20,6 +21,7 @@ function deleteTaskById(list,id){
    const index = list.findIndex(task=>task.id === id);
 
    if(index!=-1){
+    // splice is used to modify array in place (without making new array)
     list.splice(index,1);
     console.log("Task deleted!");
    }else{
