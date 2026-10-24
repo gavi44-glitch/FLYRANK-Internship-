@@ -26,9 +26,10 @@ function deleteTaskById(list,id){
     // splice is used to modify array in place (without making new array)
     list.splice(index,1);
     console.log("Task deleted!");
+    return true;
    }else{
     console.log("Task not found!");
-    return null;
+    return false;
    }
 
 }
@@ -132,13 +133,16 @@ app.delete('/deleteTask/:id',(req,res)=>{
     const id = req.params.id;
 
     if(!id){
-        res.status(404).json("Unknown id")
+        return res.status(400).json("Unknown id")
     }
 
-    if(!deleteTaskById(tasksList,id)){
-        res.status(204).json("No content")
-    }
+    const isDeleted = deleteTaskById(tasksList, id);
 
+    if(!isDeleted){
+        return res.status(404).json({error : "Task not found!"});
+    }
+    
+    return res.status(200).json(`Task with id ${id} has been deleted succesfully!`)
 })
 
 app.listen(port, () => {

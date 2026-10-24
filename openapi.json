@@ -228,10 +228,6 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                  
-                   
-                    
-                   
                         "id": {
                           "type": "string",
                           "example": "002"
@@ -244,20 +240,62 @@
                           "type": "boolean",
                           "example": true
                         }
-                      
-                    
                     }
                 }
               }
             }
           },
+          "400":{
+            "description":"Invalid body!"
+          },
           "404": {
-            "description": "Task not found!"
+            "description": "Unknown id!"
           }
       }
     }
+    },
+    "/deleteTask/{id}":{
+      "delete":{
+        "summary": "To delete specific task by id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID for the task to be deleted",
+            "schema": {
+              "type": "string",
+              "example": "002"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+             "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Task with id 002 has been deleted succesfully!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400" :{
+            "description": "Unknown id"
+          },
+          "404": {
+            "description": "Task not found!"
+          }
+          
+      }
     }
   }
+}
 }
 
 
