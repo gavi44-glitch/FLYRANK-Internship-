@@ -177,15 +177,87 @@
                           "example":false
                         }
                       
+                }
+              }
+            }
+            }
           }
         }
       }
+      },
+      "/updateTask/{id}":{
+        "put": {
+        "summary": "To update specific task by id",
+        "parameters": [
+        {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the task to be searched for",
+            "schema": {
+                "type": "string",
+                "example": "002"
+            }
+        }
+        ],
+        "requestBody":{
+          "required":true,
+          "content":{
+            "application/json":{
+              "schema":{
+                "type":"object",
+                "properties":{
+                  "title":{
+                    "type":"string",
+                    "example":"task_001_updated"
+                  },
+                  "done":{
+                    "type":"boolean",
+                    "example":true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Task updated!",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                  
+                   
+                    
+                   
+                        "id": {
+                          "type": "string",
+                          "example": "002"
+                        },
+                        "title": {
+                          "type": "string",
+                          "example": "task_002_updated"
+                        },
+                        "done": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      
+                    
+                    }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found!"
+          }
       }
     }
+    }
   }
-}
-}
-}
 }
 
 

@@ -94,6 +94,8 @@ app.post('/addNewTask',(req,res)=>{
         done : false
     }
 
+    // stored only in RAM, once the server restarted, the new value will be gone. 
+
     tasksList.push(newTask);
     res.status(201).json(newTask);
 })
@@ -114,6 +116,8 @@ app.put('/updateTask/:id', (req,res)=>{
     if(!task){
         res.status(404).json("Unknown id!");
     }else{
+        // updated in RAM only, once the server restarted, 
+        // updated value will be gone. 
         task.title = title;
         task.done = done;
     }
