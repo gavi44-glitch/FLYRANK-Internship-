@@ -1,28 +1,12 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 const swaggerUi = require('swagger-ui-express');
+const fs = require('fs')
+const path = require('path')
 
-// to define metadata informations that will be shown in swagger UI 
-const options = {
-    definition: {
-    openapi: '3.0.0', // Specification version
-    info: {
-      title: 'Node.js Express API with Swagger',
-      version: '1.0.0',
-      description: 'A simple CRUD API documented with Swagger',
-    },
-    servers: [
-      {
-        url: 'http://localhost:3000',
-        description: 'Development server',
-      },
-    ],
-  },
-  // Paths to files containing OpenAPI definitions (JSDoc comments)
-  apis: [ './server.js'] 
-};
 
-const swaggerSpec = swaggerJsdoc(options);
-
+const swaggerDocument = JSON.parse(
+    fs.readFileSync(path.join(__dirname,'openapi.json'),'utf8')
+)
 /*
     - /docs -> the path query where the swagger can be accessed
     - swaggerUi.serve -> middleware Express that prepare static UI assets
@@ -32,8 +16,8 @@ const swaggerSpec = swaggerJsdoc(options);
 */
 
 function setupSwagger(app){
-    app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+    app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 }
 
-// to enable ti be used in server.js file or another file needed
+// to enable to be used in server.js file or another file needed
 module.exports = setupSwagger;

@@ -1,0 +1,195 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TASK API",
+    "version": "1.0.0",
+    "description": "API documentation for Task Management"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+     "/": {
+      "get": {
+        "summary": "Return informations about API name, version, and endpoints",
+        "responses": {
+          "200": {
+            "description": "Success getting API status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Return API success status",
+        "responses": {
+          "200": {
+            "description": "Success getting API status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "summary": "To view tasklist",
+        "responses": {
+          "200": {
+            "description": "Success getting tasklist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items":{
+                    "type" : "object",
+                     "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "001"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "task_001"
+                    },
+                    "done": {
+                      "type": "boolean",
+                      "example":false
+                    }
+                    }
+                    }
+                    }
+                }
+            }
+            }
+        }
+        }
+    },
+      "/tasks/{id}": {
+      "get": {
+        "summary": "To get specific task by id",
+        "parameters": [
+        {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the task to be searched for",
+            "schema": {
+                "type": "string",
+                "example": "002"
+            }
+        }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success getting specific task",
+            "content": {
+              "application/json": {
+                "schema": {
+                    "type" : "object",
+                     "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "002"
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "task_002"
+                    },
+                    "done": {
+                      "type": "boolean",
+                      "example":false
+                    
+                    }
+                    }
+                    }
+                }
+            }
+        }
+        }
+    }
+    },
+    "/addNewTask":{
+      "post":{
+        "description" : "Add new task to TaskList",
+        "requestBody":{
+          "required":true,
+          "content":{
+            "application/json":{
+              "schema":{
+                "type":"object",
+                "required":["title"],
+                "properties":{
+                  "title":{
+                    "type":"string",
+                    "example":"task_001"
+                  }
+                }
+              }
+            }
+            
+          }
+        },
+        "responses":{
+          "201":{
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                        "id":{
+                          "type":"string",
+                          "example":"001"
+                        },
+                        "title":{
+                          "type":"string",
+                          "example":"task_001"
+                        },
+                        "done":{
+                          "type":"boolean",
+                          "example":false
+                        }
+                      
+          }
+        }
+      }
+      }
+    }
+  }
+}
+}
+}
+}
+
+
+
+
+
+            

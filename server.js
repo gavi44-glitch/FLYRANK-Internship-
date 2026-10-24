@@ -1,8 +1,10 @@
 const express = require("express"); 
-const setupSwagger = require('/swagger.js');
+const setupSwagger = require('./swagger.js');
 
 const app = express();
 app.use(express.json());
+
+setupSwagger(app);
 
 const port = 3000;
 
@@ -34,6 +36,7 @@ function deleteTaskById(list,id){
 // app.get('/',(req, res) =>{
 //     res.send("Hello ahh world");
 // })
+
 
 // STAGE 1 : ROOT AND HEALTH ENDPOINTS
 app.get('/',(req,res)=>{
@@ -135,5 +138,5 @@ app.delete('/deleteTask/:id',(req,res)=>{
 })
 
 app.listen(port, () => {
-
+    console.log(`Server running at http://localhost:${port}/`);
 });
