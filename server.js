@@ -9,9 +9,9 @@ setupSwagger(app);
 const port = 3000;
 
 const tasksList = [
-    {"id":1,"title":"task_001","done":true},
-    {"id":2,"title":"task_002","done":false},
-    {"id":3,"title":"task_003","done":true}
+    {"id":1,"title":"task_1","done":true},
+    {"id":2,"title":"task_2","done":false},
+    {"id":3,"title":"task_3","done":true}
 ]
 
 function findTaskById(list,id){
