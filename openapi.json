@@ -72,12 +72,12 @@
                     "type" : "object",
                      "properties": {
                     "id": {
-                      "type": "string",
-                      "example": "001"
+                      "type": "integer",
+                      "example": "1"
                     },
                     "title": {
                       "type": "string",
-                      "example": "task_001"
+                      "example": "task_1"
                     },
                     "done": {
                       "type": "boolean",
@@ -102,8 +102,8 @@
             "required": true,
             "description": "ID of the task to be searched for",
             "schema": {
-                "type": "string",
-                "example": "002"
+                "type": "integer",
+                "example": "2"
             }
         }
         ],
@@ -116,12 +116,12 @@
                     "type" : "object",
                      "properties": {
                     "id": {
-                      "type": "string",
-                      "example": "002"
+                      "type": "integer",
+                      "example": "2"
                     },
                     "title": {
                       "type": "string",
-                      "example": "task_002"
+                      "example": "task_2"
                     },
                     "done": {
                       "type": "boolean",
@@ -149,7 +149,7 @@
                 "properties":{
                   "title":{
                     "type":"string",
-                    "example":"task_001"
+                    "example":"task_1"
                   }
                 }
               }
@@ -159,18 +159,19 @@
         },
         "responses":{
           "201":{
+            "description": "New Task added !",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
                         "id":{
-                          "type":"string",
-                          "example":"001"
+                          "type":"integer",
+                          "example":"1"
                         },
                         "title":{
                           "type":"string",
-                          "example":"task_001"
+                          "example":"task_1"
                         },
                         "done":{
                           "type":"boolean",
@@ -183,10 +184,10 @@
             }
           }
         }
-      }
+        }
       },
       "/updateTask/{id}":{
-        "put": {
+      "put": {
         "summary": "To update specific task by id",
         "parameters": [
         {
@@ -195,8 +196,8 @@
             "required": true,
             "description": "ID of the task to be searched for",
             "schema": {
-                "type": "string",
-                "example": "002"
+                "type": "integer",
+                "example": "2"
             }
         }
         ],
@@ -209,7 +210,7 @@
                 "properties":{
                   "title":{
                     "type":"string",
-                    "example":"task_001_updated"
+                    "example":"task_1_updated"
                   },
                   "done":{
                     "type":"boolean",
@@ -229,12 +230,12 @@
                   "type": "object",
                   "properties": {
                         "id": {
-                          "type": "string",
-                          "example": "002"
+                          "type": "integer",
+                          "example": "2"
                         },
                         "title": {
                           "type": "string",
-                          "example": "task_002_updated"
+                          "example": "task_2_updated"
                         },
                         "done": {
                           "type": "boolean",
@@ -251,8 +252,8 @@
           "404": {
             "description": "Unknown id!"
           }
+        }
       }
-    }
     },
     "/deleteTask/{id}":{
       "delete":{
@@ -264,13 +265,14 @@
             "required": true,
             "description": "ID for the task to be deleted",
             "schema": {
-              "type": "string",
-              "example": "002"
+              "type": "integer",
+              "example": "2"
             }
           }
         ],
         "responses": {
           "200": {
+            "description": "Delete specific task from tasklist",
              "content": {
               "application/json": {
                 "schema": {
@@ -278,7 +280,7 @@
                   "properties": {
                     "message": {
                       "type": "string",
-                      "example": "Task with id 002 has been deleted succesfully!"
+                      "example": "Task with id 2 has been deleted succesfully!"
                     }
                   }
                 }
@@ -291,12 +293,13 @@
           "404": {
             "description": "Task not found!"
           }
-          
+        }
       }
     }
   }
 }
-}
+
+
 
 
 

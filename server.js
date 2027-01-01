@@ -9,13 +9,13 @@ setupSwagger(app);
 const port = 3000;
 
 const tasksList = [
-    {"id":"001","title":"task_001","done":true},
-    {"id":"002","title":"task_002","done":false},
-    {"id":"003","title":"task_003","done":true}
+    {"id":1,"title":"task_001","done":true},
+    {"id":2,"title":"task_002","done":false},
+    {"id":3,"title":"task_003","done":true}
 ]
 
 function findTaskById(list,id){
-    return list.find(task=> task.id === id) || null;
+    return list.find(task=> task.id === Number(id)) || null;
 }
 
 function deleteTaskById(list,id){
@@ -90,11 +90,10 @@ app.post('/addNewTask',(req,res)=>{
     }
 
     const newTask = {
-        id : "00" + (tasksList.length+1),
-        title : title,
-        done : false
-    }
-
+        id: tasksList.length ? Math.max(...tasksList.map(t => t.id)) + 1 : 1,
+        title: title,
+        done: false
+    };
     // stored only in RAM, once the server restarted, the new value will be gone. 
 
     tasksList.push(newTask);
@@ -109,28 +108,28 @@ app.put('/updateTask/:id', (req,res)=>{
     const {done} = req.body;
 
     if(!id){
-        res.status(400).json("Invalid body!");
+       return res.status(400).json("Invalid body!");
     }
 
     const task = findTaskById(tasksList,id);
 
     if(!task){
-        res.status(404).json("Unknown id!");
+       return res.status(404).json("Unknown id!");
     }else{
         // updated in RAM only, once the server restarted, 
         // updated value will be gone. 
         task.title = title;
         task.done = done;
+        
     }
-    
-    res.status(200).json(task);
+    return res.status(200).json(task);  
 })
 
 // TINGGAL DELETION KYAA 
 
 app.delete('/deleteTask/:id',(req,res)=>{
 
-    const id = req.params.id;
+    const id = Number(req.params.id);
 
     if(!id){
         return res.status(400).json("Unknown id")
